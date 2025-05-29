@@ -95,8 +95,8 @@ func (d *Dict) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 	if data[0] == '"' {
-		d.value = string(data[1 : len(data)-1])
-		return nil
+		// we need to un-escape string instead of using it direcly
+		return json.Unmarshal(data, &d.value)
 	}
 	d.entries = make(map[string]*Dict)
 	return json.Unmarshal(data, &d.entries)
