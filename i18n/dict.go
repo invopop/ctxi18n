@@ -89,6 +89,13 @@ func (d *Dict) Merge(d2 *Dict) {
 	}
 }
 
+func (d *Dict) MarshalJSON() ([]byte, error) {
+	if d.value == "" {
+		return json.Marshal(d.entries)
+	}
+	return []byte(`"` + d.value + `"`), nil
+}
+
 // UnmarshalJSON attempts to load the dictionary data from a JSON byte slice.
 func (d *Dict) UnmarshalJSON(data []byte) error {
 	if len(data) == 0 {
