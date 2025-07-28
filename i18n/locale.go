@@ -69,6 +69,10 @@ func (l *Locale) PluralRule() PluralRule {
 	return l.rule
 }
 
+func (l *Locale) MarshalJSON() ([]byte, error) {
+	return l.dict.MarshalJSON()
+}
+
 // UnmarshalJSON attempts to load the locale from a JSON byte slice.
 func (l *Locale) UnmarshalJSON(data []byte) error {
 	if len(data) == 0 {

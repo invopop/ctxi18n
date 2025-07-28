@@ -8,6 +8,35 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestDictMarshalJSON(t *testing.T) {
+	ex := `{
+		"foo": "bar",
+		"baz": {
+			"qux": "quux",
+			"plural": {
+				"zero": "no mice",
+				"one": "%s mouse",
+				"other": "%s mice"
+			}
+		}
+	}`
+	dict := new(Dict)
+	err := json.Unmarshal([]byte(ex), dict)
+	require.NoError(t, err)
+
+	b, err := json.Marshal(dict)
+	require.NoError(t, err)
+
+	dict2 := new(Dict)
+	err = json.Unmarshal(b, dict2)
+	require.NoError(t, err)
+
+	assert.Equal(t, "bar", dict2.Get("foo").Value())
+	assert.Equal(t, "quux", dict2.Get("baz.qux").Value())
+	assert.Empty(t, dict2.Get("baz.plural").Value())
+	assert.Empty(t, dict2.Get("random").Value())
+}
+
 func TestDictUnmarshalJSON(t *testing.T) {
 	ex := `{
 		"foo": "bar",
