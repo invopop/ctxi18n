@@ -58,6 +58,9 @@ func TestParseAcceptLanguage(t *testing.T) {
 	list = i18n.ParseAcceptLanguage("en; Q = 0.3, es;q=bad")
 	assert.Equal(t, []i18n.Code{"es", "en"}, list, "an invalid quality value counts as 1")
 
+	list = i18n.ParseAcceptLanguage("fr;q=2, de;q=-1, it;q=NaN, pt;q=Inf, en;q=0.9, es")
+	assert.Equal(t, []i18n.Code{"fr", "de", "it", "pt", "es", "en"}, list, "a quality value outside 0 to 1 counts as 1")
+
 	assert.Empty(t, i18n.ParseAcceptLanguage(""))
 	assert.Empty(t, i18n.ParseAcceptLanguage(" , "))
 }

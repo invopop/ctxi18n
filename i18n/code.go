@@ -30,7 +30,8 @@ func (c Code) Base() Code {
 // 12.5.4: the codes with the highest quality value ("q") come first, and
 // codes with the same quality value keep their order in the header. A code
 // with a quality value of 0 is not acceptable to the client, so it is left
-// out. A missing or invalid quality value counts as 1.
+// out. A missing quality value counts as 1, and so does one that is not a
+// number from 0 to 1.
 func ParseAcceptLanguage(txt string) []Code {
 	type weighted struct {
 		code Code
@@ -48,7 +49,8 @@ func ParseAcceptLanguage(txt string) []Code {
 			if !strings.EqualFold(strings.TrimSpace(k), "q") {
 				continue
 			}
-			if q, err := strconv.ParseFloat(strings.TrimSpace(v), 64); err == nil {
+			// The comparison also refuses NaN.
+			if q, err := strconv.ParseFloat(strings.TrimSpace(v), 64); err == nil && q >= 0 && q <= 1 {
 				w.q = q
 			}
 		}
