@@ -79,9 +79,9 @@ func (ls *Locales) Get(code Code) *Locale {
 // "Accept-Language" header format defined in RFC9110.
 func (ls *Locales) Match(locale string) *Locale {
 	for _, code := range ParseAcceptLanguage(locale) {
-		// As the "lookup" scheme of RFC4647, section 3.4: a code with
-		// subtags, such as "hr-HR", falls back to its base language, "hr",
-		// before the next code in the list is tried.
+		// A code with subtags, such as "hr-HR", falls back to its base
+		// language, the part before the first hyphen ("hr"), before the
+		// next code in the list is tried.
 		if loc := ls.Get(code); loc != nil {
 			return loc
 		}
