@@ -82,7 +82,7 @@ Locale selection is performed according to [RFC9110](https://www.rfc-editor.org/
 ctx = ctxi18n.WithLocale(ctx, "en-US,en;q=0.9,es;q=0.8")
 ```
 
-In this example, the first locale to matched will be `en-US`, followed by just `en`, then `es`:
+In this example, the first locale to be matched will be `en-US`, followed by just `en`, then `es`. Codes are tried in the order of their quality values (`q`), highest first, and a code with `q=0` is never matched. A code with subtags, such as `es-ES`, falls back to its base language, the part before the first hyphen (`es`), before the next code is tried.
 
 Getting translations is straightforward, you have two options:
 

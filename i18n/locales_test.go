@@ -38,6 +38,20 @@ func TestLocalesLoad(t *testing.T) {
 	assert.Equal(t, "!(MISSING: special_label)", l.T("special_label"))
 
 	assert.Nil(t, ls.Match("inv"))
+
+	l = ls.Match("en;q=0.2,es;q=0.9")
+	require.NotNil(t, l)
+	assert.Equal(t, "es", l.Code().String(), "the highest quality value wins")
+
+	l = ls.Match("es-ES")
+	require.NotNil(t, l)
+	assert.Equal(t, "es", l.Code().String(), "a region falls back to its base language")
+
+	l = ls.Match("fr-FR,en-GB,es")
+	require.NotNil(t, l)
+	assert.Equal(t, "en", l.Code().String(), "the base language comes before the next code")
+
+	assert.Nil(t, ls.Match("es;q=0"), "q=0 is not acceptable")
 }
 
 func TestLoadWithDefault(t *testing.T) {
